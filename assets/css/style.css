@@ -211,8 +211,10 @@ em { font-style: italic; }
 .drawer__close { position: absolute; top: 14px; right: 18px; z-index: 2; padding: 9px 14px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); border-radius: 1px; font-weight: 500; font-size: 15px; }
 .drawer__close:hover { background: var(--ink); color: #fff; }
 .drawer__content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); flex: 1; min-height: 0; }
-.detail__media { background: var(--cream); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-.detail__media img { width: 100%; }
+.detail__media { background: var(--cream); overflow-y: auto; display: flex; flex-direction: column; gap: 0; }
+.detail__media img { width: 100%; flex: none; }
+/* photos stack edge to edge like la-motte.com; the last one fills any leftover height so no background shows */
+.detail__media:not(.is-contain) img:last-child { flex: 1 0 auto; object-fit: cover; }
 .detail__media img:only-child { height: 100%; object-fit: cover; }
 .detail__media.is-contain { justify-content: center; padding: 8%; }
 .detail__media.is-contain img:only-child { height: auto; max-height: 100%; object-fit: contain; }
@@ -268,6 +270,7 @@ body.is-locked { overflow: hidden; }
   .detail__media { overflow: visible; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; }
   .detail__media img { flex: 0 0 100%; scroll-snap-align: start; max-height: 62svh; object-fit: cover; }
   .detail__media img:only-child { height: auto; }
+  .detail__media:not(.is-contain) img:last-child { flex: 0 0 100%; }
   .detail__media.is-contain { padding: 0; }
   .detail__media.is-contain img { object-fit: contain; }
   .detail__body { overflow: visible; padding-top: 32px; }
