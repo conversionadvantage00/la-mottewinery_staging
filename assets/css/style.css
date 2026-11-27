@@ -334,3 +334,4 @@ body.is-locked { overflow: hidden; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+.btn.is-disabled, .btn.is-disabled:hover { background: var(--mist); border-color: var(--mist); color: var(--grey); cursor: not-allowed; }
