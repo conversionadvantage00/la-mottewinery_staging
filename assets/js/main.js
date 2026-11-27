@@ -110,6 +110,15 @@
     var title = $('.detail__title', drawerContent);
     if (title) title.id = 'drawer-title';
     if (card.classList.contains('card--art')) $('.detail__media', drawerContent).classList.add('is-contain');
+    /* blurred copy of the first photo fills any space around the popup photos (not for art) */
+    var firstImg = $('.detail__media img', drawerContent);
+    drawerContent.classList.toggle('has-bg', !!firstImg && !card.classList.contains('card--art'));
+    if (firstImg && !card.classList.contains('card--art')) {
+      var bg = document.createElement('img');
+      bg.className = 'detail__bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+      bg.src = firstImg.getAttribute('src');
+      drawerContent.insertBefore(bg, drawerContent.firstChild);
+    }
     $$('img', drawerContent).forEach(function (img) { img.loading = 'eager'; });
     drawer.hidden = false;
     document.body.classList.add('is-locked');
