@@ -22,7 +22,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 12px); -webkit-text-size-adjust: 100%; }
+/* Lenis smooth scroll (same library la-motte.com uses) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+html:not(.lenis) { scroll-behavior: smooth; }
+html { scroll-padding-top: calc(var(--head-h) + 12px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -72,7 +78,7 @@ em { font-style: italic; }
 /* Hero */
 .hero { position: relative; height: min(calc(100svh - var(--head-h)), 56vw); min-height: 420px; background: var(--ink); overflow: hidden; }
 .hero picture, .hero img { width: 100%; height: 100%; }
-.hero img { object-fit: cover; object-position: center 38%; }
+.hero img { object-fit: cover; object-position: center 38%; will-change: transform; }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 25, .55), rgba(10, 10, 25, 0) 38%); pointer-events: none; }
 .hero__content { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 5vw, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .hero__index { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-style: italic; font-weight: 500; color: rgba(255, 255, 255, .72); }
@@ -155,7 +161,8 @@ em { font-style: italic; }
 .card__link:hover .card__cta span { transform: translateX(5px); }
 
 /* Film */
-.film { background: var(--ink); }
+.film { background: var(--ink); overflow: hidden; }
+.film video { will-change: transform; }
 .film video { width: 100%; height: min(86svh, 56.25vw); min-height: 320px; object-fit: cover; }
 
 /* Gallery */
@@ -331,7 +338,7 @@ body.is-locked { overflow: hidden; }
   .field--half { grid-column: span 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html:not(.lenis) { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }

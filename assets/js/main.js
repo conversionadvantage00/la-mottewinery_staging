@@ -5,6 +5,39 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Smooth scroll (Lenis, as on la-motte.com) ---------- */
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new window.Lenis({
+      autoRaf: true,
+      anchors: true /* header offset comes from scroll-padding-top in the CSS */
+    });
+    window.lenis = lenis;
+  }
+  function lockScroll(on) {
+    document.body.classList.toggle('is-locked', on);
+    if (lenis) { if (on) lenis.stop(); else lenis.start(); }
+  }
+
+  /* Gentle parallax on the hero image and the film as they scroll past */
+  var heroImg = $('.hero img'), film = $('.film'), filmVideo = film && $('video', film);
+  function parallax() {
+    var y = window.scrollY, vh = window.innerHeight;
+    if (heroImg && y < vh * 1.2) heroImg.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0) scale(' + (1 + y / vh * 0.06).toFixed(4) + ')';
+    if (filmVideo) {
+      var r = film.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
+        filmVideo.style.transform = 'translate3d(0,' + (p * -60).toFixed(1) + 'px,0) scale(1.14)';
+      }
+    }
+  }
+  if (!reduce) {
+    if (lenis) lenis.on('scroll', parallax);
+    else window.addEventListener('scroll', function () { window.requestAnimationFrame(parallax); }, { passive: true });
+    parallax();
+  }
+
   /* ---------- Header ---------- */
   var top = $('.top');
   var onScroll = function () { top.classList.toggle('is-stuck', window.scrollY > 24); };
@@ -17,7 +50,7 @@
     menu.hidden = !open;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.classList.toggle('is-locked', open);
+    lockScroll(open);
   }
   burger.addEventListener('click', function () { setMenu(menu.hidden); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
@@ -121,7 +154,7 @@
     }
     $$('img', drawerContent).forEach(function (img) { img.loading = 'eager'; });
     drawer.hidden = false;
-    document.body.classList.add('is-locked');
+    lockScroll(true);
     void drawer.offsetWidth;
     drawer.classList.add('is-open');
     $('.drawer__close', drawer).focus();
@@ -129,7 +162,7 @@
   function closeDrawer() {
     if (drawer.hidden) return;
     drawer.classList.remove('is-open');
-    document.body.classList.remove('is-locked');
+    lockScroll(false);
     window.setTimeout(function () { drawer.hidden = true; drawerContent.innerHTML = ''; }, reduce ? 0 : 450);
     if (lastFocus) lastFocus.focus();
   }
@@ -149,8 +182,8 @@
     boxImg.alt = $('img', shots[current]).alt;
     boxCount.textContent = (current + 1) + ' / ' + shots.length;
   }
-  function openBox(i) { lastFocus = document.activeElement; box.hidden = false; document.body.classList.add('is-locked'); show(i); $('.lightbox__close', box).focus(); }
-  function closeBox() { if (box.hidden) return; box.hidden = true; document.body.classList.remove('is-locked'); if (lastFocus) lastFocus.focus(); }
+  function openBox(i) { lastFocus = document.activeElement; box.hidden = false; lockScroll(true); show(i); $('.lightbox__close', box).focus(); }
+  function closeBox() { if (box.hidden) return; box.hidden = true; lockScroll(false); if (lastFocus) lastFocus.focus(); }
   shots.forEach(function (b, i) { b.addEventListener('click', function () { openBox(i); }); });
   box.addEventListener('click', function (e) {
     if (e.target.closest('[data-prev]')) show(current - 1);

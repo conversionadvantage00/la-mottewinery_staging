@@ -1,6 +1,6 @@
 # la-motte_staging
 
-La Motte microsite, based on Sean's rebuild (25 Nov 2026) and updated on 26 Nov 2026 to match the new la-motte.com.
+La Motte microsite, based on Sean's rebuild (his latest commit 29fff46, 25 Nov 2026) and updated from 26 to 30 Nov 2026 to match the new la-motte.com.
 
 Static site, no build step and no dependencies: open `index.html` or upload the folder to any host.
 
@@ -11,17 +11,20 @@ Static site, no build step and no dependencies: open `index.html` or upload the 
 - Images: product, wine and art cards use la-motte.com's 4:5 frame. Photos that would lose more than 20% in their frame, and all popup photos, are shown whole on a blurred copy of themselves.
 - Every product, artwork, experience and estate venue is taken from la-motte.com as it was on 26 Nov 2026: titles, prices, descriptions, wine details, sold-out status and images. Products are in the same order as their shop ("Newest to Oldest").
 - Every card opens a popup with the full details. Buttons go to the exact page on la-motte.com (`/shop/products/...`, `/experiences/...`, `/on-the-estate/...`). Art uses "Contact the Curator", as on their site.
-- Design, layout, fonts and scripts are Sean's, unchanged apart from one rule allowing two buttons side by side in a popup.
+- Design, layout, fonts and scripts are Sean's, including his Lenis smooth scroll and parallax. Added: two buttons side by side in popups, product hover images, 4:5 product frames and uncropped popup photos.
 
 ## Files
 - `index.html`: all content
 - `assets/css/style.css`: design tokens at the top (colours, fonts)
-- `assets/js/main.js`: carousels, detail popup, gallery lightbox, menu, contact form
+- `assets/js/main.js`: smooth scroll, carousels, detail popup, gallery lightbox, menu, contact form
+- `assets/js/lenis.min.js`: Lenis smooth scroll library (Sean's)
+- `robots.txt`: keeps search engines off the staging site
 - `assets/img/shop`, `assets/img/experiences`, `assets/img/estate`: current images from la-motte.com, as WebP
 - `assets/img/`: hero, gallery, logos (from Sean's rebuild)
 - `assets/video/`: the hiking experience film
 
 ## Notes
-- Prices and stock are a snapshot of 26 Nov 2026. They do not update automatically when La Motte changes their shop.
+- Prices and stock were checked against la-motte.com on 30 Nov 2026 (unchanged since 26 Nov). They do not update automatically when La Motte changes their shop.
+- To refresh, from the La Motte folder run, in order: `_rebuild-tools/fetch.py <raw>`, `scrape.py <raw>`, `images.py <raw> la-motte_staging`, `build.py <raw> _rebuild-tools/sean-index-29fff46.html la-motte_staging/index.html` (each with `python3 -I`).
 - Fonts: Newsreader, Inter and Montserrat (Google Fonts), as Sean set them up. la-motte.com uses the licensed serif "anko".
 - Contact form posts to the CA Microsites form (`FRYJHHEER0`) with the same reCAPTCHA key as before. The key must allow the domain this is hosted on.
