@@ -5,7 +5,7 @@ La Motte microsite, based on Sean's rebuild (his latest commit 29fff46, 25 Nov 2
 Static site, no build step and no dependencies: open `index.html` or upload the folder to any host.
 
 ## What changed from Sean's rebuild
-- Sections follow the order of the la-motte.com homepage (checked 1 Dec 2026): Wines, The Collector’s Club, Skincare & Scents, Home & Table, Art, Gifting, then the hiking film, On the Estate and Experiences (then Gallery and Contact).
+- Shop sections follow the order of the la-motte.com homepage (checked 1 Dec 2026): Wines, The Collector’s Club, Skincare & Scents, Home & Table, Art, Gifting. The hiking film, Experiences, On the Estate, Gallery and Contact stay where Sean had them.
 - Removed: Wine Gift Catalogue and Curated Gifting (these products no longer exist on la-motte.com), and the old delivery notes (no longer stated on la-motte.com).
 - The Collector’s Club section copies la-motte.com/collectors-club (27 Nov 2026): invitation, R1250 per quarter, benefits and FAQ. It is linked from the hero index, menu and footer; Sean's top bar has no room for a tenth link below 1380px.
 - Images: product, wine and art cards use la-motte.com's 4:5 frame. Photos that would lose more than 20% in their frame, and all popup photos, are shown whole on a blurred copy of themselves.
